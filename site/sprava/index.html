@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Správa odpočtu</title>
+<meta name="theme-color" content="#090909">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script src="/stav.js" defer></script>
+<script src="/sprava/sprava.js" defer></script>
+</head>
+<body>
+<div class="page">
+  <header class="wrap top">
+    <span class="label">Pro pořadatele</span>
+    <a class="label" href="/">Zpět na odpočet</a>
+  </header>
+
+  <main class="wrap simple">
+    <h1 class="page-title">Správa odpočtu</h1>
+
+    <section class="panel" aria-labelledby="nowHead">
+      <h2 class="label" id="nowHead">Co teď vidí návštěvníci</h2>
+      <dl class="facts">
+        <div><dt class="label">Stav</dt><dd id="fState">Načítám…</dd></div>
+        <div><dt class="label">Odhalení (pražský čas)</dt><dd id="fEnd">úterý 8. prosince 2026 v 10:00</dd></div>
+        <div><dt class="label">Spuštěno</dt><dd id="fStarted">–</dd></div>
+        <div><dt class="label">Zpráva po odhalení</dt><dd class="msg" id="fMsg">–</dd></div>
+        <div><dt class="label">Naposledy změněno</dt><dd id="fUpdated">–</dd></div>
+      </dl>
+      <noscript><p class="noscript">Aktuální stav se zobrazí jen se zapnutým JavaScriptem. Ovládání níže funguje i bez něj.</p></noscript>
+    </section>
+
+    <section class="stack" aria-labelledby="howHead">
+      <h2 class="label" id="howHead">Jak odpočet spustit nebo upravit</h2>
+      <ol class="steps">
+        <li><span>Přihlas se na GitHub účtem, který má právo zápisu do repozitáře <code>postupak/postupak.github.io</code>.</span></li>
+        <li><span>Klikni na tlačítko <strong>Otevřít ovládání</strong> níže.</span></li>
+        <li><span>Klikni na <strong>Run workflow</strong>. V poli <strong>Co chceš udělat</strong> vyber akci. Konec a zprávu vyplň jen tehdy, když je chceš změnit. Čas odhalení piš jako <code>8.12.2026 10:00</code>.</span></li>
+        <li><span>Potvrď zeleným tlačítkem <strong>Run workflow</strong>. Zhruba do dvou minut se změna objeví všem, i na už otevřených stránkách. Uvidíš ji i v rámečku nahoře.</span></li>
+      </ol>
+      <a class="btn" href="https://github.com/postupak/postupak.github.io/actions/workflows/odpocet.yml" rel="noopener noreferrer">Otevřít ovládání</a>
+      <div class="callout">
+        <p><strong>Spustit odpočet</strong> zapne odpočet. Čas odhalení zůstává pevný, takže se odpočítává jen to, co do něj zbývá.</p>
+        <p><strong>Jen upravit konec nebo zprávu</strong> změní čas odhalení nebo zprávu, která se ukáže na nule. Stav nechá, jak je.</p>
+        <p><strong>Vrátit do stavu před spuštěním</strong> odpočet znovu schová, třeba po omylu.</p>
+      </div>
+      <p class="lead">Ovládat odpočet může jen ten, kdo má v repozitáři právo zápisu. Ostatní tlačítko Run workflow vůbec neuvidí. Na telefonu použij prohlížeč. Kdyby tam tlačítko chybělo, přepni stránku GitHubu na verzi pro počítač.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>
