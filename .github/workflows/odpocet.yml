@@ -16,7 +16,7 @@ on:
           - "Jen upravit konec nebo zprávu"
           - "Vrátit do stavu před spuštěním"
       konec:
-        description: "Nový konec (nepovinné), pražský čas, např. 9.12.2026 10:00"
+        description: "Nový konec (nepovinné), pražský čas, např. 8.12.2026 10:00"
         type: string
         required: false
         default: ""

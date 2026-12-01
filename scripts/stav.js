@@ -73,7 +73,7 @@
     };
   }
 
-  /* Přijímá „9.12.2026 10:00“, „9. 12. 2026 10:00“ i „2026-12-09 10:00“. */
+  /* Přijímá „8.12.2026 10:00“, „8. 12. 2026 10:00“ i „2026-12-08 10:00“. */
   function parseEnd(text) {
     var s = String(text).trim();
     var m = /^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})\s*(?:v\s*)?(\d{1,2}):(\d{2})$/i.exec(s);
@@ -81,7 +81,7 @@
     if (m) { d = +m[1]; mo = +m[2]; y = +m[3]; h = +m[4]; mi = +m[5]; }
     else {
       m = /^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})$/.exec(s);
-      if (!m) throw new UserError("Konec „" + s.slice(0, 40) + "“ nerozumím. Napiš ho třeba jako 9.12.2026 10:00.");
+      if (!m) throw new UserError("Konec „" + s.slice(0, 40) + "“ nerozumím. Napiš ho třeba jako 8.12.2026 10:00.");
       y = +m[1]; mo = +m[2]; d = +m[3]; h = +m[4]; mi = +m[5];
     }
     if (y < 2026 || y > 2030) throw new UserError("Rok " + y + " je mimo povolený rozsah 2026–2030.");
