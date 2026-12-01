@@ -90,12 +90,10 @@
   function renderEnd() {
     var s = current();
     var timeEl = byId("endText");
-    if (timeEl) timeEl.setAttribute("datetime", s.endAt);
+    if (timeEl) timeEl.setAttribute("datetime", s.endAt.slice(0, 10));
     var f = core.formatEnd(s.endAt);
     if (f) {
       setText(byId("endDate"), f.date);
-      setText(byId("endTime"), "v " + f.time);
-      setText(byId("tzText"), f.zone ? "pražský čas · " + f.zone : "pražský čas");
     }
     // datum odhalení i v patičce a na klapce (scéna = den, záběr = měsíc)
     var p = endParts();
@@ -127,8 +125,8 @@
     if (ph !== "waiting") return "";
     var planned = core.formatDay(s.plannedStart);
     var text = planned
-      ? "Odpočet se rozběhne " + planned + ". Stránku nemusíte obnovovat."
-      : "Odpočet se brzy rozběhne. Stránku nemusíte obnovovat.";
+      ? "Odpočet se rozběhne " + planned + "."
+      : "Odpočet se brzy rozběhne.";
     if (loadFailed && !loaded) text += " Aktuální stav se teď nepodařilo načíst, zkouším to znovu.";
     return text;
   }
