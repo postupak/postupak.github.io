@@ -52,7 +52,7 @@ QR kódy jsou ve složce [`tisk/`](tisk): `qr-postupak` vede na odpočet,
 
 ### Volitelně: zamknout leták až do zveřejnění
 
-Teď je leták veřejný hned. Kdyby měl být do zveřejnění skrytý:
+**Stav: leták je zamčený a sám se zveřejní 8. 12. v 8:00.** Postup zamčení (pro příště):
 
 1. `bash scripts/letak/zasifruj.sh ../klic-letaku.txt` (klíč vždy mimo repozitář).
    Leták se zamkne do `tajne/letak.enc` a na `/info/` bude „Tady zatím nic není“.
