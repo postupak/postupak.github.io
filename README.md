@@ -44,15 +44,21 @@ odpočet ani ostatní návštěvníky to neovlivní. Nahoře svítí „Zkouška
 
 ## Leták (`/info/`)
 
-Ve složce `site/info/` je webová podoba letáku (vypadá jako původní leták) a PDF ke stažení. Vede na ni QR
-kód z plakátu se strýčkem a tlačítko **Zjistit víc** po odhalení.
+Vede na ni QR kód z plakátu se strýčkem a tlačítko **Zjistit víc** po odhalení.
+
+**Jak to teď funguje:** `/info/` ukazuje „Tady zatím nic není“, dokud neskončí odpočet
+(stejný čas jako hlavní stránka, ze `stav.json`). Ve chvíli konce se sama přepne na
+`/info/letak.html`: přesný obrázek PDF (`letak.png`) a tlačítko **Stáhnout PDF**.
+Řídí to `site/info/brana.js`. `/info/?zkouska` ukáže leták hned. Leták je ve veřejných
+souborech, kdo se šťourá ve zdrojáku, najde ho předem (vědomě přijato).
 
 QR kódy jsou ve složce [`tisk/`](tisk): `qr-postupak` vede na odpočet,
 `qr-letak` na `/info/`. Vytváří je [`scripts/qr.py`](scripts/qr.py).
 
 ### Volitelně: zamknout leták až do zveřejnění
 
-**Stav: leták je zamčený a sám se zveřejní 8. 12. v 8:00.** Postup zamčení (pro příště):
+**Stav: leták teď zamčený NENÍ** (používá se přepnutí podle odpočtu výše).
+Postup zamčení, kdyby bylo potřeba (skript by se musel upravit na `letak.html`):
 
 1. `bash scripts/letak/zasifruj.sh ../klic-letaku.txt` (klíč vždy mimo repozitář).
    Leták se zamkne do `tajne/letak.enc` a na `/info/` bude „Tady zatím nic není“.

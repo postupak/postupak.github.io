@@ -63,6 +63,8 @@
     var min = Math.max(1, Math.min(30, parseInt(m[1] || "2", 10)));
     return new Date(Date.now() + min * 60000).toISOString();
   })();
+  // při zkoušce ukáže tlačítko „Zjistit víc“ leták hned (jinak by čekal na skutečný konec)
+  if (TEST && byId("more")) byId("more").setAttribute("href", "/info/?zkouska");
 
   function current() {
     var s = state || core.DEFAULTS;
