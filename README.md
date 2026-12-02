@@ -44,7 +44,7 @@ odpočet ani ostatní návštěvníky to neovlivní. Nahoře svítí „Zkouška
 
 ## Leták (`/info/`)
 
-Ve složce `site/info/` je stránka s letákem a PDF ke stažení. Vede na ni QR
+Ve složce `site/info/` je webová podoba letáku (vypadá jako původní leták) a PDF ke stažení. Vede na ni QR
 kód z plakátu se strýčkem a tlačítko **Zjistit víc** po odhalení.
 
 QR kódy jsou ve složce [`tisk/`](tisk): `qr-postupak` vede na odpočet,
