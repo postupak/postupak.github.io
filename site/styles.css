@@ -462,3 +462,7 @@ a { color: inherit; text-underline-offset: .18em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Odkaz na leták – jen po odhalení */
+.more { display: none; justify-self: center; }
+[data-state="ended"] .more { display: inline-flex; animation: rise 1.4s var(--ease-out) 1.7s backwards; }

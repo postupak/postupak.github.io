@@ -55,7 +55,20 @@
   });
   var clockEl = byId("clock");
 
-  function current() { return state || core.DEFAULTS; }
+  /* Zkušební režim: ?zkouska nebo ?zkouska=5 spustí jen v tomto prohlížeči odpočet
+   * na 2 (nebo zadaný počet) minut. Na skutečný stav ani na ostatní návštěvníky nemá vliv. */
+  var TEST = (function () {
+    var m = /[?&]zkouska(?:=(\d{1,2}))?(?:&|$)/.exec(window.location.search);
+    if (!m) return null;
+    var min = Math.max(1, Math.min(30, parseInt(m[1] || "2", 10)));
+    return new Date(Date.now() + min * 60000).toISOString();
+  })();
+
+  function current() {
+    var s = state || core.DEFAULTS;
+    if (!TEST) return s;
+    return { startedAt: s.startedAt || TEST, endAt: TEST, endMessage: s.endMessage, plannedStart: s.plannedStart, updatedAt: s.updatedAt };
+  }
 
   function phase() {
     var s = current();
@@ -266,7 +279,7 @@
     }
 
     if (changed) {
-      setText(byId("statusText"), STATUS[ph]);
+      setText(byId("statusText"), (TEST ? "Zkouška · " : "") + STATUS[ph]);
       setHeadline(HEADLINE[ph]);
       startTeaser(ph);
       // záblesk jen při živém přechodu z odpočtu na odhalení
