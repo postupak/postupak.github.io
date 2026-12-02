@@ -62,7 +62,7 @@ jobs:
             exit 1
           fi
           tar -xzf "$RUNNER_TEMP/letak.tgz" -C "$RUNNER_TEMP/letak"
-          for f in index.html info.css festival-postupak.pdf; do
+          for f in index.html info.css letak.png festival-postupak.pdf; do
             [ -s "$RUNNER_TEMP/letak/$f" ] || { echo "V letáku chybí $f." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
           done
           {
