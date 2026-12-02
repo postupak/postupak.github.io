@@ -14,7 +14,7 @@
   var DEFAULTS = {
     startedAt: null,
     endAt: "2026-12-08T10:00:00+01:00",
-    endMessage: "Tajemství právě zaznělo ve školním rozhlase.",
+    endMessage: "Tajemství právě zaznělo ve školním rozhlase. Víc se dozvíte na nových plakátech ve škole – stačí načíst QR kód.",
     plannedStart: "2026-12-07",
     updatedAt: null
   };

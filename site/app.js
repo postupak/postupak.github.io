@@ -123,12 +123,7 @@
     var s = current();
     if (ph === "ended") return s.endMessage;
     if (ph !== "waiting") return "";
-    var planned = core.formatDay(s.plannedStart);
-    var text = planned
-      ? "Odpočet se rozběhne " + planned + "."
-      : "Odpočet se brzy rozběhne.";
-    if (loadFailed && !loaded) text += " Aktuální stav se teď nepodařilo načíst, zkouším to znovu.";
-    return text;
+    return loadFailed && !loaded ? "Aktuální stav se teď nepodařilo načíst, zkouším to znovu." : "";
   }
 
   /* Hesla z plakátů se "dekódují" z náhodných znaků. */
