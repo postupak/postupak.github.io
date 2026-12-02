@@ -1,0 +1,101 @@
+# Zveřejnění letáku na /info/.
+# Používá se jen tehdy, když je leták zamčený v tajne/letak.enc (viz scripts/letak/zasifruj.sh).
+# Pokud zamčený není (je rovnou veřejný), nic nedělá.
+#
+# Spouští se samo 8. 12. v 8:00 pražského času (7:00 UTC; GitHub může spuštění
+# o pár minut opozdit) a dá se spustit i ručně tlačítkem Run workflow.
+name: Zveřejnění letáku
+run-name: "Leták: ${{ inputs.akce || 'automatické zveřejnění' }}"
+
+on:
+  schedule:
+    - cron: "0 7 8 12 *"
+  workflow_dispatch:
+    inputs:
+      akce:
+        description: "Co chceš udělat"
+        type: choice
+        required: true
+        default: "Jen ověřit (nic nezveřejní)"
+        options:
+          - "Jen ověřit (nic nezveřejní)"
+          - "Zveřejnit leták hned"
+
+permissions: {}
+
+concurrency:
+  group: odpocet
+  cancel-in-progress: false
+
+jobs:
+  letak:
+    name: Odemknout leták
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      zverejneno: ${{ steps.uloz.outputs.zverejneno }}
+    steps:
+      - name: Stáhnout repozitář
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Odemknout a zkontrolovat
+        id: odemkni
+        env:
+          KLIC: ${{ secrets.LETAK_KLIC }}
+        run: |
+          if [ ! -f tajne/letak.enc ]; then
+            echo "Leták není zamčený (už je zveřejněný), není co dělat." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "zamceno=ne" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -z "$KLIC" ]; then
+            echo "Chybí klíč: v Settings → Secrets and variables → Actions musí být secret LETAK_KLIC." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/letak"
+          if ! openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+               -in tajne/letak.enc -out "$RUNNER_TEMP/letak.tgz" -pass env:KLIC; then
+            echo "Klíč nesedí, leták se nepodařilo odemknout." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          tar -xzf "$RUNNER_TEMP/letak.tgz" -C "$RUNNER_TEMP/letak"
+          for f in index.html info.css festival.jpg festival-postupak.pdf; do
+            [ -s "$RUNNER_TEMP/letak/$f" ] || { echo "V letáku chybí $f." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+          done
+          {
+            echo "Leták jde odemknout a je kompletní:"
+            echo '```'
+            ls -l "$RUNNER_TEMP/letak"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "zamceno=ano" >> "$GITHUB_OUTPUT"
+
+      - name: Zveřejnit
+        id: uloz
+        if: steps.odemkni.outputs.zamceno == 'ano' && (github.event_name == 'schedule' || inputs.akce == 'Zveřejnit leták hned')
+        run: |
+          find site/info -mindepth 1 -delete
+          cp -R "$RUNNER_TEMP/letak/." site/info/
+          git rm -q tajne/letak.enc
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A site/info
+          git commit -q -m "Leták zveřejněn"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main
+          echo "Leták je zveřejněný, na webu bude zhruba do dvou minut." >> "$GITHUB_STEP_SUMMARY"
+          echo "zverejneno=ano" >> "$GITHUB_OUTPUT"
+
+  nasazeni:
+    name: Nasadit web
+    needs: letak
+    if: needs.letak.outputs.zverejneno == 'ano'
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/nasazeni.yml

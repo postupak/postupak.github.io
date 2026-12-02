@@ -16,7 +16,7 @@ Web je statický a hostuje ho GitHub Pages. Aktuální stav odpočtu je v soubor
 | `startedAt` | Kdy pořadatel odpočet spustil (UTC), nebo `null`, když ještě neběží |
 | `endAt` | Pevný čas odhalení, ISO 8601 s posunem, výchozí `2026-12-08T10:00:00+01:00` |
 | `endMessage` | Zpráva, která se ukáže na nule, nejvýš 400 znaků |
-| `plannedStart` | Plánovaný den spuštění, zobrazí se před spuštěním |
+| `plannedStart` | Plánovaný den spuštění (na stránce se nezobrazuje) |
 | `updatedAt` | Kdy se stav naposledy změnil |
 
 Stránka si `stav.json` načítá každých 15 sekund (po odhalení jednou za minutu)
@@ -29,11 +29,41 @@ Stavy stránky:
 
 | Stav | Nadpis | Co je vidět |
 |---|---|---|
-| Před spuštěním | Něco se chystá… | pomlčky místo čísel, datum odhalení, kdy se odpočet rozběhne |
-| Odpočet běží | Už se to blíží… | dny, hodiny, minuty, sekundy; posledních 10 s červeně |
-| Odhaleno | Je to tady. | nuly, záblesk (u otevřených stránek) a zpráva ze `stav.json` |
+| Před spuštěním | Něco se chystá… | pomlčky místo čísel a datum odhalení |
+| Odpočet běží | Už se to blíží… | dny, hodiny, minuty, sekundy; posledních 10 s přes celou obrazovku |
+| Odhaleno | Je to tady. | nuly, záblesk (u otevřených stránek), zpráva ze `stav.json` a tlačítko **Zjistit víc** na `/info/` |
 
-Web záměrně neprozrazuje, co se odhalí.
+Stránka s odpočtem záměrně neprozrazuje, co se odhalí.
+
+## Zkušební běh
+
+https://postupak.github.io/?zkouska spustí odpočet na 2 minuty jen v tomto
+prohlížeči (`?zkouska=5` na 5 minut, 1–30). Je vidět celý konec: posledních
+10 sekund, záblesk, závěrečná zpráva a tlačítko **Zjistit víc**. Skutečný
+odpočet ani ostatní návštěvníky to neovlivní. Nahoře svítí „Zkouška“.
+
+## Leták (`/info/`)
+
+Ve složce `site/info/` je stránka s letákem a PDF ke stažení. Vede na ni QR
+kód z plakátu se strýčkem a tlačítko **Zjistit víc** po odhalení.
+
+QR kódy jsou ve složce [`tisk/`](tisk): `qr-postupak` vede na odpočet,
+`qr-letak` na `/info/`. Vytváří je [`scripts/qr.py`](scripts/qr.py).
+
+### Volitelně: zamknout leták až do zveřejnění
+
+Teď je leták veřejný hned. Kdyby měl být do zveřejnění skrytý:
+
+1. `bash scripts/letak/zasifruj.sh ../klic-letaku.txt` (klíč vždy mimo repozitář).
+   Leták se zamkne do `tajne/letak.enc` a na `/info/` bude „Tady zatím nic není“.
+   Adresa i QR kód zůstávají stejné.
+2. Historii repozitáře přepsat, aby v ní nezůstala odemčená verze.
+3. Klíč vložit na GitHubu: **Settings → Secrets and variables → Actions →
+   New repository secret**, jméno `LETAK_KLIC`.
+4. Ověřit: **Actions → Zveřejnění letáku → Run workflow → Jen ověřit**.
+5. Workflow **Zveřejnění letáku** leták sám odemkne a zveřejní 8. 12. v 8:00
+   (GitHub může o pár minut opozdit). Ručně jde spustit volbou
+   **Zveřejnit leták hned**. Když leták zamčený není, workflow nic nedělá.
 
 ## Ovládání odpočtu (pro pořadatele)
 
@@ -67,6 +97,8 @@ Všechno, co se zveřejní, je ve složce `site/`:
 - `index.html`, `styles.css`, `app.js`: hlavní stránka s odpočtem
 - `stav.js`: načtení a kontrola stavu (sdílené)
 - `sprava/`: stránka pro pořadatele
+- `info/`: stránka s letákem a PDF
+- `fx.js`: efekty (paprsek, prach, zrno, reflektor)
 - `404.html`, `favicon.svg`, `grain.svg` (zrno), `distress.svg` (opotřebovaný tisk), `robots.txt`
 
 Po pushi do `main` se web sám znovu nasadí (workflow **Nasazení webu**).
